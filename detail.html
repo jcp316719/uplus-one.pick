@@ -26,14 +26,14 @@ function wcsFire(){ if(window.wcs && window.wcs_do) wcs_do(); }
 <link rel="manifest" href="/site.webmanifest">
 <script src="geo-block.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<meta name="description" content="LG유플러스 공식 대리점 U+Pick - 지원금할인과 선택약정할인을 한눈에 비교하고 월 예상금액을 확인하세요.">
-<title>휴대폰 견적 계산 - U+ Pick</title>
+<meta name="description" content="이통사지원금과 선택약정 25% 할인을 비교해 월 납부금액을 바로 계산. 요금제·용량·색상별 할부원금 확인. LG유플러스 공식대리점.">
+<title>휴대폰 월 납부금액 계산 | 지원금·선택약정 비교 | U+ Pick</title>
 
 <!-- 카카오톡·문자로 링크를 공유할 때 보이는 미리보기 -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="U+ Pick 공식 대리점 온라인몰">
-<meta property="og:title" content="휴대폰 견적 계산 - U+ Pick">
-<meta property="og:description" content="지원금할인과 선택약정할인을 비교하고 월 예상금액을 바로 확인하세요.">
+<meta property="og:title" content="휴대폰 월 납부금액 계산 | 지원금·선택약정 비교 | U+ Pick">
+<meta property="og:description" content="이통사지원금과 선택약정 25% 할인을 비교해 월 납부금액을 바로 계산. 요금제·용량·색상별 할부원금 확인. LG유플러스 공식대리점.">
 <meta property="og:url" content="https://uplus-one.co.kr/detail.html">
 <meta property="og:image" content="https://uplus-one.co.kr/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -88,7 +88,7 @@ window.__plans = [
 window.__combo = {
   "title": "휴대폰 + 인터넷 / TV 같이 신청 시",
   "amount": 800000,
-  "suffix": "추가지원금!",
+  "suffix": "유통망지원금!",
   "off": false
 };
 window.__reviews = {
@@ -394,6 +394,15 @@ window.__reviews = {
   .cmp-row { display:flex; justify-content:space-between; align-items:baseline; font-size:12.5px; padding:3px 0; }
   .cmp-row .k { color:#5c5c66; font-weight:600; }
   .cmp-row .v { font-weight:800; color:#111; }
+
+  /* 요금제 유지 안내 — 할인방식 카드 안 맨 아래 */
+  .cmp-keep {
+    margin-top:9px; padding-top:8px; border-top:1px dashed #e4e4ec;
+    font-size:11px; color:#8a8a95; font-weight:600; line-height:1.45;
+  }
+  .cmp-keep b { color:#E6007E; font-weight:800; }
+  .cmp-keep .ck-sub { display:block; margin-top:2px; font-size:10px; color:#a8a8b3; font-weight:600; }
+  .cmp-card.on .cmp-keep { border-top-color:#f3d3e5; }
 
   /* ─────────── 영수증 (A안) ─────────── */
   .receipt {
@@ -842,7 +851,7 @@ window.__reviews = {
    ══════════════════════════════════════════════════════════════════ */
 
 const ADMIN_PASSWORD = 'jc316719';
-const BASE_TITLE = '휴대폰 견적 계산 - U+ Pick';   // 저장 시 되돌릴 기본 제목
+const BASE_TITLE = '휴대폰 월 납부금액 계산 | 지원금·선택약정 비교 | U+ Pick';   // 저장 시 되돌릴 기본 제목
 const KAKAO_URL = 'https://pf.kakao.com/_xdxaxlxfX/chat';
 const TEL = '0505-674-5986';
 const APR = 0.059;
@@ -880,7 +889,7 @@ let combo = window.__combo || null;
 function planNorm(s){ return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ''); }
 function resolvePlans(){
   /* 0순위 — 요금제를 여러 개 쓰는 상품 (planList)
-     요금제에 따라 이통사 지원금이 달라지는 기종에 쓴다. */
+     요금제에 따라 이통사지원금이 달라지는 기종에 쓴다. */
   const list = card && card.planList;
   if (Array.isArray(list) && list.length) {
     const keys = list.map(planNorm);
@@ -1018,7 +1027,7 @@ function colorImage(ci, si){
   }
   return '';
 }
-/* 이통사 지원금은 요금제에 따라 달라질 수 있다.
+/* 이통사지원금은 요금제에 따라 달라질 수 있다.
    subsidyByPlan 에 요금제 이름별 금액이 있으면 그걸 쓰고, 없으면 기존 subsidy 를 쓴다.
    (요금제가 하나뿐인 기존 상품들은 아무 영향이 없다) */
 function subsidyOf(st, plan){
@@ -1277,12 +1286,23 @@ function paintOptions(){
   /* ── 할인방식 선택 ── */
   h += '<div class="ogroup"><div class="olabel">할인방식</div>' +
     '<div class="cmp-grid">' +
-      cmpCard('support', '지원금할인', scenario('support')) +
-      cmpCard('contract', '선택약정할인', scenario('contract')) +
+      cmpCard('support', '이통사지원금 할인', scenario('support')) +
+      cmpCard('contract', '선택약정 할인', scenario('contract')) +
     '</div></div>';
 
   document.getElementById('colOpt').innerHTML = h;
 }
+
+
+/* ── 요금제 유지 기간 안내 ──────────────────────────────────
+   개통 후 바로 요금제를 낮추면 지원금 일부를 반환해야 한다.
+   그 유지 기간과, 기간이 지난 뒤 내려갈 수 있는 최소 요금제를 안내한다.
+   통신사 정책이 바뀌면 아래 네 줄만 고치면 화면 전체에 반영된다. */
+const PLAN_KEEP = {
+  support:  { days: 186, label: '6개월 31일', minPlan: '데이터플랜9GB', minFee: 47000 },
+  contract: { days: 93,  label: '3개월 31일', minPlan: '데이터플랜5GB', minFee: 37000 },
+  asOf: '2026년 11월 기준'
+};
 
 function cmpCard(kind, name, s){
   return '<div class="cmp-card' + (sel.discount === kind ? ' on' : '') + '" onclick="pick(\'discount\',\'' + kind + '\')">' +
@@ -1290,6 +1310,25 @@ function cmpCard(kind, name, s){
     '<div class="cmp-row"><span class="k">' + (s.months ? '월 할부금' : '단말 일시불') + '</span>' +
       '<span class="v num">' + fmt(s.months ? s.monthlyInst : s.principal) + '</span></div>' +
     '<div class="cmp-row"><span class="k">월 통신요금</span><span class="v num">' + fmt(s.fee) + '</span></div>' +
+    keepNote(kind) +
+  '</div>';
+}
+
+/* 카드 아래에 붙는 요금제 유지 안내 한 줄.
+   키즈폰은 유지 조건과 최소 요금제가 달라서, 값을 받기 전까지는 표시하지 않는다.
+   (잘못된 조건을 안내하면 분쟁이 된다) */
+function isKidsProduct(){
+  if (String(srcKey || '').indexOf('kidsphone') === 0) return true;
+  const p = avail[sel.plan];
+  return !!(p && String(p.name || '').indexOf('키즈') > -1);
+}
+function keepNote(kind){
+  if (isKidsProduct()) return '';
+  const k = PLAN_KEEP[kind];
+  if (!k) return '';
+  return '<div class="cmp-keep">' +
+    '요금제 변경 <b>' + k.days + '일</b> 이후' +
+    '<span class="ck-sub">' + k.label + ' · 이후 최소 ' + esc(k.minPlan) + '(' + num(k.minFee) + '원)</span>' +
   '</div>';
 }
 
@@ -1310,10 +1349,10 @@ function paintReceipt(){
       'onblur="saveAmt(\'price\',this.textContent)">' + fmt(s.price) + '</span></div>';
 
   if (s.kind === 'support') {
-    h += '<div class="rline neg"><span class="k">이통사 지원금</span>' +
+    h += '<div class="rline neg"><span class="k">이통사지원금</span>' +
          '<span class="v num editable" contenteditable="false" onblur="saveAmt(\'subsidy\',this.textContent)">-' + fmt(s.subsidy) + '</span></div>';
   } else {
-    h += '<div class="rline dim"><span class="k">이통사 지원금</span><span class="v">미적용</span></div>';
+    h += '<div class="rline dim"><span class="k">이통사지원금</span><span class="v">미적용</span></div>';
   }
 
   const st = curStorage();
@@ -1484,7 +1523,7 @@ function bookSummary() {
     ['용량 · 색상', [st.label, col ? col.name : ''].filter(Boolean).join(' · ')],
     ['가입유형', sel.join === 'change' ? '기기변경' : '번호이동'],
     ['요금제', (avail[sel.plan] || {}).name || ''],
-    ['할인방식', sel.discount === 'contract' ? '선택약정할인' : '지원금할인'],
+    ['할인방식', sel.discount === 'contract' ? '선택약정 할인' : '이통사지원금 할인'],
     ['할부개월', sel.months ? sel.months + '개월' : '일시불']
   ].filter(r => r[1]);
 
@@ -1652,7 +1691,7 @@ function summaryText(){
     '색상: ' + (curColor().name || '-'),
     '가입유형: ' + (sel.join === 'move' ? '번호이동 (' + (sel.carrier === 'MVNO' ? '알뜰폰' : sel.carrier) + ')' : '기기변경'),
     '요금제: ' + s.plan.name + ' ' + fmt(s.plan.monthly),
-    '할인방식: ' + (s.kind === 'support' ? '지원금할인' : '선택약정할인'),
+    '할인방식: ' + (s.kind === 'support' ? '이통사지원금 할인' : '선택약정 할인'),
     '할부: ' + (s.months ? s.months + '개월' : '일시불'),
     '할부원금: ' + fmt(s.principal),
     (s.months ? '월 할부금: ' + fmt(s.monthlyInst) : ''),
@@ -1792,7 +1831,7 @@ async function buildEstimateCanvas(){
   rows.push(['가입유형', sel.join === 'move'
       ? '번호이동 (' + (sel.carrier === 'MVNO' ? '알뜰폰' : sel.carrier) + ')' : '기기변경']);
   rows.push(['요금제', s.plan.name]);
-  rows.push(['할인방식', s.kind === 'support' ? '지원금할인' : '선택약정할인']);
+  rows.push(['할인방식', s.kind === 'support' ? '이통사지원금 할인' : '선택약정 할인']);
   rows.push(['구매방법', s.months ? s.months + '개월 할부' : '일시불']);
 
   /* 넉넉한 캔버스에 그린 뒤, 마지막에 실제 높이로 잘라낸다.
@@ -1854,8 +1893,8 @@ async function buildEstimateCanvas(){
     y += 40;
   };
   line('출고가', fmt(s.price));
-  if (s.kind === 'support') line('이통사 지원금', '-' + fmt(s.subsidy), PINK);
-  else                      line('이통사 지원금', '미적용', '#a5a5af');
+  if (s.kind === 'support') line('이통사지원금', '-' + fmt(s.subsidy), PINK);
+  else                      line('이통사지원금', '미적용', '#a5a5af');
   line('U+ pick 할인', '-' + fmt(s.upick), PINK);
   c.fillStyle = '#eeeef2'; c.fillRect(IND, y - 26, W - P - IND, 1);
   line('할부원금', fmt(s.principal));
