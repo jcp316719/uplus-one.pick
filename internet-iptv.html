@@ -25,11 +25,11 @@ function wcsFire(){ if(window.wcs && window.wcs_do) wcs_do(); }
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <script src="geo-block.js"></script>
-<meta name="description" content="LG유플러스 인터넷·IPTV 결합 최저가 신청 - Disney+, OTT 포함 다양한 요금제. U+Pick 대리점.">
+<meta name="description" content="와이파이기본 100M·500M·1G와 프리미엄 안심보상 요금제의 월 이용료, 인터넷+TV 결합할인을 한눈에. LG유플러스 공식대리점.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="U+ Pick 공식 대리점 온라인몰">
-<meta property="og:title" content="인터넷/IPTV - U+ Pick">
-<meta property="og:description" content="LG유플러스 인터넷·IPTV 결합 최저가 신청 - Disney+, OTT 포함 다양한 요금제. U+Pick 대리점.">
+<meta property="og:title" content="U+ 인터넷·IPTV 요금 비교 | 결합할인 안내 | U+ Pick">
+<meta property="og:description" content="와이파이기본 100M·500M·1G와 프리미엄 안심보상 요금제의 월 이용료, 인터넷+TV 결합할인을 한눈에. LG유플러스 공식대리점.">
 <meta property="og:url" content="https://uplus-one.co.kr/internet-iptv.html">
 <meta property="og:image" content="https://uplus-one.co.kr/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -37,7 +37,7 @@ function wcsFire(){ if(window.wcs && window.wcs_do) wcs_do(); }
 <meta name="twitter:card" content="summary_large_image">
 <meta name="keywords" content="유플러스 인터넷, 유플러스 IPTV, LG유플러스 인터넷, 인터넷 IPTV 결합, 유플러스 OTT">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>인터넷/IPTV - U+ Pick</title>
+<title>U+ 인터넷·IPTV 요금 비교 | 결합할인 안내 | U+ Pick</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   body { font-family:'Apple SD Gothic Neo','Noto Sans KR',sans-serif; background:#f7f8fa; max-width:1200px; margin:0 auto; min-height:100vh; }
@@ -220,6 +220,50 @@ function wcsFire(){ if(window.wcs && window.wcs_do) wcs_do(); }
   .cta-call:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(230,0,126,0.45); }
   /* 목록 끝 통화 안내 — 화면에 떠다니는 버튼을 대신한다 */
   /* ── 플로팅 전화 상담 버튼 (우측 하단) ── */
+
+  /* ── 페이지 하단 자주 묻는 질문 ───────────────────────────
+     상품 카드와 같은 모양(흰 배경·모서리 16px·그림자)으로 맞춰서
+     페이지에서 따로 노는 느낌이 들지 않게 한다.
+     질문마다 상자를 두르지 않고 구분선으로만 나눈다.
+     <details> 라서 스크립트 없이 열리고 닫히며,
+     답변 글이 처음부터 문서에 있어 검색엔진도 그대로 읽는다. */
+  .pfaq { padding:0 16px 60px; }
+  .pfaq-box {
+    background:#fff; border-radius:16px; overflow:hidden;
+    box-shadow:0 2px 12px rgba(0,0,0,0.07);
+  }
+  .pfaq-h {
+    font-size:16px; font-weight:800; color:#111; letter-spacing:-0.4px;
+    padding:18px 18px 4px;
+  }
+  .pfaq-s { font-size:12px; color:#9a9aa5; font-weight:600; padding:0 18px 14px; }
+  .pfaq details { border-top:1px solid #f1f1f5; }
+  .pfaq summary {
+    list-style:none; cursor:pointer; padding:15px 44px 15px 18px; position:relative;
+    font-size:14px; font-weight:700; color:#222; letter-spacing:-0.3px; line-height:1.5;
+    word-break:keep-all;
+  }
+  .pfaq summary::-webkit-details-marker { display:none; }
+  .pfaq summary::after {
+    content:''; position:absolute; right:20px; top:50%; width:7px; height:7px;
+    margin-top:-5px; border-right:2px solid #c2c2cc; border-bottom:2px solid #c2c2cc;
+    transform:rotate(45deg); transition:transform .18s;
+  }
+  .pfaq details[open] summary { color:#E6007E; }
+  .pfaq details[open] summary::after { transform:rotate(-135deg); margin-top:-2px; border-color:#E6007E; }
+  .pfaq summary:hover { background:#fcfcfd; }
+  .pfaq-a {
+    padding:0 18px 17px; font-size:13px; color:#55555f; line-height:1.8;
+    white-space:pre-line; word-break:keep-all;
+  }
+  .pfaq-a b { color:#E6007E; font-weight:800; }
+  @media (min-width:768px) {
+    .pfaq { padding:0 32px 60px; max-width:1200px; margin:0 auto; }
+    .pfaq-h { font-size:18px; padding:22px 24px 5px; }
+    .pfaq-s { padding:0 24px 16px; }
+    .pfaq summary { font-size:14.5px; padding:17px 48px 17px 24px; }
+    .pfaq-a { padding:0 24px 19px; font-size:13.5px; }
+  }
   .fab-cta { position:fixed; right:16px; bottom:18px; z-index:120; display:flex; flex-direction:column; align-items:flex-end; gap:10px; transition:opacity .25s, transform .25s; }
   .fab-cta.fab-hide { opacity:0; transform:translateY(16px); pointer-events:none; }
   .fab-btn { display:flex; align-items:center; text-decoration:none; border:none; cursor:pointer; transition:transform .15s, box-shadow .15s; }
@@ -926,6 +970,148 @@ function saveHTML() {
 </script>
 
 
+
+<!-- 페이지 하단 자주 묻는 질문 · 검색 유입용 -->
+<section class="pfaq">
+  <div class="pfaq-box">
+  <div class="pfaq-h">인터넷·IPTV 자주 묻는 질문</div>
+  <div class="pfaq-s">결합할인 · 속도 · 채널 · 장비에 대해 가장 많이 받는 질문입니다</div>
+  <details>
+    <summary>인터넷·TV·휴대폰을 올인원으로 묶으면 얼마나 저렴한가요?</summary>
+    <div class="pfaq-a">결합 방식에 따라 다릅니다. 인터넷 1회선 + 모바일 1회선 기준입니다.
+
+<b>참쉬운 결합할인</b>
+· 100M + 모바일 1회선 — 월 5,500원 할인
+· 500M + 모바일 1회선 — 월 9,900원 할인
+· 1G + 모바일 1회선 — 월 13,200원 할인
+
+<b>투게더 결합할인</b>
+· 100M — 결합 불가
+· 500M + 모바일 1회선 — 월 11,000원 할인
+· 1G + 모바일 1회선 — 월 11,000원 할인
+
+여기에 홈캠·도어캠을 더하시면 그쪽도 월 2,200원이 추가로 할인됩니다. 회선 수가 늘어나면 할인 금액도 달라지니, 가족 구성을 알려주시면 조합별로 계산해 드립니다.</div>
+  </details>
+  <details>
+    <summary>인터넷 100M·500M·1G 중 어떤 속도를 골라야 하나요?</summary>
+    <div class="pfaq-a">쓰는 사람 수와 용도로 고르시면 됩니다.
+
+<b>100M</b> — 1~2인 가구. 웹서핑, 유튜브, 넷플릭스 시청 정도면 충분합니다. 다만 투게더 결합할인은 100M에 적용되지 않습니다.
+
+<b>500M</b> — 3~4인 가구. 여러 명이 동시에 영상을 보거나, TV와 함께 쓰실 때 무난합니다. 결합할인도 가장 균형이 좋습니다.
+
+<b>1G</b> — 재택근무, 게임, 4K 영상, 기기가 많은 집. 대용량 파일을 자주 올리고 내리신다면 체감 차이가 납니다.
+
+속도는 나중에 올리거나 내릴 수 있지만 약정 조건이 달라질 수 있습니다. 지금 쓰시는 환경을 말씀해 주시면 과하지 않은 선으로 안내해 드립니다.</div>
+  </details>
+  <details>
+    <summary>전세·월세인데 인터넷 설치해도 되나요? 이사 가면 어떻게 되나요?</summary>
+    <div class="pfaq-a">설치 가능합니다. 다만 선 작업 때문에 벽이나 창틀에 구멍을 뚫어야 하는 경우가 간혹 있어, 그럴 때는 <b>집주인 동의가 필요</b>할 수 있습니다. 설치 기사님이 현장에서 판단합니다.
+
+이사하실 때는 해지하지 않고 <b>이전 설치</b>로 진행하시면 됩니다. 이때 이전 설치비가 발생합니다.
+
+이사 가시는 지역이 LG유플러스 인터넷 설치 불가 지역인 경우도 있습니다. 그때는 고객센터에서 주소지를 확인하고 절차를 진행해, <b>위약금 없이 해지</b>하실 수 있습니다.
+
+이사 일정이 잡히시면 미리 알려주세요. 이전 설치와 해지 중 어느 쪽이 나은지 함께 봐 드립니다.</div>
+  </details>
+  <details>
+    <summary>인터넷만 단독으로 쓸 수 있나요?</summary>
+    <div class="pfaq-a">가능합니다. 위 목록에서 <b>&#x27;인터넷단독&#x27;</b> 표시가 있는 상품이 TV 없이 인터넷만 쓰시는 요금제입니다.
+
+다만 휴대폰이나 TV와 묶으시면 결합할인이 들어가서, 단독으로 쓰시는 것보다 전체 부담이 줄어드는 경우가 많습니다.
+
+TV를 안 보시더라도 가족 중에 LG유플러스 휴대폰을 쓰시는 분이 있으면 결합이 됩니다. 가족 구성을 알려주시면 단독과 결합 중 어느 쪽이 나은지 계산해 드립니다.</div>
+  </details>
+  <details>
+    <summary>TV 채널은 몇 개인가요? 셋톱박스는 뭘 쓰나요?</summary>
+    <div class="pfaq-a"><b>셋톱박스</b> 는 일반 UHD4 셋톱과 사운드바 블랙 중에서 고르실 수 있습니다. 사운드바 쪽은 TV 소리를 중요하게 생각하시는 분들이 많이 선택하십니다.
+
+<b>채널 수</b> 는 어떤 요금제를 쓰시느냐에 따라 달라집니다. 요금제마다 제공되는 채널 구성이 다르기 때문입니다.
+
+보고 싶으신 채널이 있으시면 상담하실 때 말씀해 주세요. <b>생각하고 계신 요금제에 그 채널이 들어 있는지</b> 확인해서 채널 수와 함께 안내해 드립니다.</div>
+  </details>
+  <details>
+    <summary>넷플릭스나 디즈니+는 요금제에 포함되나요?</summary>
+    <div class="pfaq-a">OTT가 포함된 요금제를 이용하시면 <b>별도 결제 없이</b> 보실 수 있습니다.
+
+넷플릭스나 디즈니+ 같은 서비스가 요금제에 함께 들어 있는 상품이 있어서, 그 요금제를 쓰시면 따로 구독료를 내지 않으셔도 됩니다.
+
+모든 요금제에 다 들어 있는 것은 아니고, 요금제마다 제공되는 OTT가 다릅니다. 지금 보시는 서비스가 있으시면 말씀해 주세요. 그게 포함된 요금제로 안내해 드립니다. 따로 구독하시던 걸 묶으면 매달 나가는 돈이 줄어드는 경우가 많습니다.</div>
+  </details>
+  <details>
+    <summary>와이파이 공유기는 따로 사야 하나요?</summary>
+    <div class="pfaq-a">따로 구입하지 않으셔도 됩니다. <b>인터넷 설치하실 때 무상으로 함께 설치</b>해 드립니다.
+
+다만 알아두실 점이 있습니다. 공유기를 포함해 <b>유선 상품의 장비는 모두 임대 품목</b>입니다. 그래서 해지하실 때는 반납하셔야 합니다.
+
+반납하지 않으시면 단말기배상금이 청구됩니다. 이사나 해지 때 장비를 챙겨두시는 편이 좋습니다. 셋톱박스도 마찬가지입니다.
+
+어떤 장비를 반납해야 하는지는 해지 시점에 안내해 드리니, 그때 문의 주셔도 됩니다.</div>
+  </details>
+  </div>
+</section>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "인터넷·TV·휴대폰을 올인원으로 묶으면 얼마나 저렴한가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "결합 방식에 따라 다릅니다. 인터넷 1회선 + 모바일 1회선 기준입니다.\n\n참쉬운 결합할인\n· 100M + 모바일 1회선 — 월 5,500원 할인\n· 500M + 모바일 1회선 — 월 9,900원 할인\n· 1G + 모바일 1회선 — 월 13,200원 할인\n\n투게더 결합할인\n· 100M — 결합 불가\n· 500M + 모바일 1회선 — 월 11,000원 할인\n· 1G + 모바일 1회선 — 월 11,000원 할인\n\n여기에 홈캠·도어캠을 더하시면 그쪽도 월 2,200원이 추가로 할인됩니다. 회선 수가 늘어나면 할인 금액도 달라지니, 가족 구성을 알려주시면 조합별로 계산해 드립니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "인터넷 100M·500M·1G 중 어떤 속도를 골라야 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "쓰는 사람 수와 용도로 고르시면 됩니다.\n\n100M — 1~2인 가구. 웹서핑, 유튜브, 넷플릭스 시청 정도면 충분합니다. 다만 투게더 결합할인은 100M에 적용되지 않습니다.\n\n500M — 3~4인 가구. 여러 명이 동시에 영상을 보거나, TV와 함께 쓰실 때 무난합니다. 결합할인도 가장 균형이 좋습니다.\n\n1G — 재택근무, 게임, 4K 영상, 기기가 많은 집. 대용량 파일을 자주 올리고 내리신다면 체감 차이가 납니다.\n\n속도는 나중에 올리거나 내릴 수 있지만 약정 조건이 달라질 수 있습니다. 지금 쓰시는 환경을 말씀해 주시면 과하지 않은 선으로 안내해 드립니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "전세·월세인데 인터넷 설치해도 되나요? 이사 가면 어떻게 되나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "설치 가능합니다. 다만 선 작업 때문에 벽이나 창틀에 구멍을 뚫어야 하는 경우가 간혹 있어, 그럴 때는 집주인 동의가 필요할 수 있습니다. 설치 기사님이 현장에서 판단합니다.\n\n이사하실 때는 해지하지 않고 이전 설치로 진행하시면 됩니다. 이때 이전 설치비가 발생합니다.\n\n이사 가시는 지역이 LG유플러스 인터넷 설치 불가 지역인 경우도 있습니다. 그때는 고객센터에서 주소지를 확인하고 절차를 진행해, 위약금 없이 해지하실 수 있습니다.\n\n이사 일정이 잡히시면 미리 알려주세요. 이전 설치와 해지 중 어느 쪽이 나은지 함께 봐 드립니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "인터넷만 단독으로 쓸 수 있나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "가능합니다. 위 목록에서 '인터넷단독' 표시가 있는 상품이 TV 없이 인터넷만 쓰시는 요금제입니다.\n\n다만 휴대폰이나 TV와 묶으시면 결합할인이 들어가서, 단독으로 쓰시는 것보다 전체 부담이 줄어드는 경우가 많습니다.\n\nTV를 안 보시더라도 가족 중에 LG유플러스 휴대폰을 쓰시는 분이 있으면 결합이 됩니다. 가족 구성을 알려주시면 단독과 결합 중 어느 쪽이 나은지 계산해 드립니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "TV 채널은 몇 개인가요? 셋톱박스는 뭘 쓰나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "셋톱박스 는 일반 UHD4 셋톱과 사운드바 블랙 중에서 고르실 수 있습니다. 사운드바 쪽은 TV 소리를 중요하게 생각하시는 분들이 많이 선택하십니다.\n\n채널 수 는 어떤 요금제를 쓰시느냐에 따라 달라집니다. 요금제마다 제공되는 채널 구성이 다르기 때문입니다.\n\n보고 싶으신 채널이 있으시면 상담하실 때 말씀해 주세요. 생각하고 계신 요금제에 그 채널이 들어 있는지 확인해서 채널 수와 함께 안내해 드립니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "넷플릭스나 디즈니+는 요금제에 포함되나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "OTT가 포함된 요금제를 이용하시면 별도 결제 없이 보실 수 있습니다.\n\n넷플릭스나 디즈니+ 같은 서비스가 요금제에 함께 들어 있는 상품이 있어서, 그 요금제를 쓰시면 따로 구독료를 내지 않으셔도 됩니다.\n\n모든 요금제에 다 들어 있는 것은 아니고, 요금제마다 제공되는 OTT가 다릅니다. 지금 보시는 서비스가 있으시면 말씀해 주세요. 그게 포함된 요금제로 안내해 드립니다. 따로 구독하시던 걸 묶으면 매달 나가는 돈이 줄어드는 경우가 많습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "와이파이 공유기는 따로 사야 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "따로 구입하지 않으셔도 됩니다. 인터넷 설치하실 때 무상으로 함께 설치해 드립니다.\n\n다만 알아두실 점이 있습니다. 공유기를 포함해 유선 상품의 장비는 모두 임대 품목입니다. 그래서 해지하실 때는 반납하셔야 합니다.\n\n반납하지 않으시면 단말기배상금이 청구됩니다. 이사나 해지 때 장비를 챙겨두시는 편이 좋습니다. 셋톱박스도 마찬가지입니다.\n\n어떤 장비를 반납해야 하는지는 해지 시점에 안내해 드리니, 그때 문의 주셔도 됩니다."
+   }
+  }
+ ]
+}</script>
 <div class="fab-cta" id="fabCta">
   <a class="fab-btn fab-call" href="tel:0505-674-5986" aria-label="전화 상담 0505-674-5986">
     <span class="fab-num">0505-674-5986</span>
