@@ -1420,10 +1420,19 @@ function extractCardImages(clone) {
     map[v] = 'images/' + name;
     return map[v];
   }
-  /* 데이터(카드 목록) 쪽 */
+  /* 데이터(카드 목록) 쪽.
+     사진을 올리면 col.image 와 col.images['0'] 두 군데에 같은 값이 들어간다.
+     (상세페이지가 images 쪽을 보기 때문)
+     한 군데만 바꾸면 다른 쪽에 base64 가 남아 파일이 계속 무거워지므로 둘 다 훑는다. */
   (cards || []).forEach(function (c) {
     (c.colors || []).forEach(function (col) {
-      if (col && col.image) col.image = take(col.image);
+      if (!col) return;
+      if (col.image) col.image = take(col.image);
+      if (col.images && typeof col.images === 'object') {
+        for (var k in col.images) {
+          if (col.images[k]) col.images[k] = take(col.images[k]);
+        }
+      }
     });
   });
   /* 화면(저장될 markup) 쪽 — 같은 사진은 같은 파일명을 쓴다 */

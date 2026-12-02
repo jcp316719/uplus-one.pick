@@ -24,11 +24,11 @@ function wcsFire(){ if(window.wcs && window.wcs_do) wcs_do(); }
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <script src="geo-block.js"></script>
-<meta name="description" content="LG유플러스 아이폰 최저가 - 아이폰 DUO · 아이폰 18 PRO · 아이폰 18 PRO MAX 공시지원금과 할부원금을 한눈에. U+ Pick 공식 대리점.">
+<meta name="description" content="아이폰 DUO·18 PRO·18 PRO MAX의 이통사지원금과 월 납부금액을 요금제별로 바로 확인. 번호이동·기기변경 조건까지 안내합니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="U+ Pick 공식 대리점 온라인몰">
-<meta property="og:title" content="아이폰 - U+ Pick">
-<meta property="og:description" content="LG유플러스 아이폰 최저가 - 아이폰 DUO · 아이폰 18 PRO · 아이폰 18 PRO MAX 공시지원금과 할부원금을 한눈에. U+ Pick 공식 대리점.">
+<meta property="og:title" content="아이폰 18 PRO 지원금·할부원금 비교 | U+ Pick 공식대리점">
+<meta property="og:description" content="아이폰 DUO·18 PRO·18 PRO MAX의 이통사지원금과 월 납부금액을 요금제별로 바로 확인. 번호이동·기기변경 조건까지 안내합니다.">
 <meta property="og:url" content="https://uplus-one.co.kr/apple.html">
 <meta property="og:image" content="https://uplus-one.co.kr/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -36,7 +36,7 @@ function wcsFire(){ if(window.wcs && window.wcs_do) wcs_do(); }
 <meta name="twitter:card" content="summary_large_image">
 <meta name="keywords" content="아이폰 DUO 지원금, 아이폰 18 PRO 지원금, 아이폰 18 PRO MAX 지원금, 유플러스 아이폰, 유플러스 휴대폰 대리점">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>아이폰 - U+ Pick</title>
+<title>아이폰 18 PRO 지원금·할부원금 비교 | U+ Pick 공식대리점</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   /* word-break:keep-all — 한글이 '데이터플랜MAX' 처럼 한 단어인데도
@@ -1675,6 +1675,8 @@ function reorderEventCards() {
 }
 
 // ── HTML 저장 ──
+const META_TITLE = '아이폰 18 PRO 지원금·할부원금 비교 | U+ Pick 공식대리점';
+const META_DESC_TAIL = ' 이통사지원금과 월 납부금액을 요금제별로 확인. 번호이동·기기변경 조건 안내. LG유플러스 공식대리점.';
 const META_LABEL = '아이폰';
 const META_WORD = '아이폰';
 const META_KEYWORDS = '유플러스 아이폰, 유플러스 휴대폰 대리점';
@@ -1686,10 +1688,13 @@ function buildMeta() {
                            .filter(function (n) { return n && n !== '새 기기명'; });
   var head = names.slice(0, 4).join(' · ');
   var more = names.length > 4 ? (' 외 ' + (names.length - 4) + '종') : '';
+  /* 검색 결과에 보이는 제목·설명.
+     제목은 손님이 실제로 치는 말(모델명 + 지원금)을 앞에 둬서 고정하고,
+     설명에는 지금 올려둔 상품 이름이 자동으로 들어간다.
+     '최저가' 같은 표현은 근거가 필요해 쓰지 않는다. */
   return {
-    title: META_LABEL + ' - U+ Pick',
-    desc: 'LG유플러스 ' + META_WORD + ' 최저가 - ' + (head || META_WORD) + more +
-          ' 공시지원금과 할부원금을 한눈에. U+ Pick 공식 대리점.',
+    title: META_TITLE,
+    desc: (head || META_WORD) + more + META_DESC_TAIL,
     keywords: names.slice(0, 6).map(function (n) { return n + ' 지원금'; })
                    .concat(META_KEYWORDS.split(', ')).join(', ')
   };
@@ -1750,10 +1755,19 @@ function extractCardImages(clone) {
     map[v] = 'images/' + name;
     return map[v];
   }
-  /* 데이터(카드 목록) 쪽 */
+  /* 데이터(카드 목록) 쪽.
+     사진을 올리면 col.image 와 col.images['0'] 두 군데에 같은 값이 들어간다.
+     (상세페이지가 images 쪽을 보기 때문)
+     한 군데만 바꾸면 다른 쪽에 base64 가 남아 파일이 계속 무거워지므로 둘 다 훑는다. */
   (cards || []).forEach(function (c) {
     (c.colors || []).forEach(function (col) {
-      if (col && col.image) col.image = take(col.image);
+      if (!col) return;
+      if (col.image) col.image = take(col.image);
+      if (col.images && typeof col.images === 'object') {
+        for (var k in col.images) {
+          if (col.images[k]) col.images[k] = take(col.images[k]);
+        }
+      }
     });
   });
   /* 화면(저장될 markup) 쪽 — 같은 사진은 같은 파일명을 쓴다 */
