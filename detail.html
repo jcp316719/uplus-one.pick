@@ -72,13 +72,12 @@ window.__plans = [
     "ottNote": "택 1"
   },
   {
-    "name": "LTE 키즈22",
-    "monthly": 22000,
+    "name": "데이터플랜300MB(키즈)",
+    "monthly": 28000,
     "desc": [
-      "음성통화 월 60분 무료",
-      "지정번호 음성통화 무제한|휴대폰·인터넷/유선 전화번호 2개(망내)를 지정해 무제한 이용",
+      "음성통화 125분 제공",
       "문자메시지 기본제공",
-      "데이터 700MB 제공|소진 시 최대 400Kbps 속도로 무제한 이용"
+      "데이터 1GB 제공|기본 제공 데이터 소진 시 최대 400Kbps 속도로 무제한 이용"
     ],
     "src": [
       "kidsphone-1"
@@ -883,7 +882,7 @@ let card = null, srcKey = '', allCards = [];
 let plans = (window.__plans && window.__plans.length) ? window.__plans
           : [{ name:'데이터플랜MAX', monthly:85000, desc:[] }];
 /* 이 상품에 적용되는 요금제. 상품 데이터의 plan 필드가 기준이다.
-   (키즈폰 = LTE 키즈22, 휴대폰 = 데이터플랜MAX) */
+   (키즈폰 = 데이터플랜300MB(키즈), 휴대폰 = 데이터플랜MAX) */
 let avail = plans;
 let combo = window.__combo || null;
 function planNorm(s){ return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ''); }
