@@ -77,6 +77,9 @@ function wcsFire(){ if(window.wcs && window.wcs_do) wcs_do(); }
   /* 줄 수가 달라도 자리를 같게 잡아둔다 */
   .cam-card .kb-desc { min-height:45px; }
   .cam-card .cam-desc { min-height:56px; }
+  .cam-badges { display:flex; flex-wrap:wrap; gap:5px; padding:0 18px 2px; }
+  .cam-badges span { font-size:11px; font-weight:700; color:#A3005C; background:#FCE7F1;
+                     border-radius:6px; padding:3px 7px; letter-spacing:-.2px; }
   .card-delete-btn { display:none; position:absolute; top:10px; right:10px; background:#ff3b3b; color:#fff; border:none; border-radius:50%; width:26px; height:26px; font-size:14px; cursor:pointer; z-index:10; align-items:center; justify-content:center; }
   body.edit-mode .card-delete-btn { display:flex; }
 
@@ -326,6 +329,41 @@ function wcsFire(){ if(window.wcs && window.wcs_do) wcs_do(); }
 
 <!-- 리스트 -->
 <div class="cam-list" id="camList">
+  <div class="cam-card" id="cam-card-8">
+    <button class="card-delete-btn" onclick="deleteCard('card-8')">✕</button>
+    <div class="cam-card-top">
+      <div class="cam-info-row">
+        <div style="flex:1">
+          <span class="cam-name-el editable" contenteditable="false"
+            onblur="saveField('card-8','name',this.textContent)">맘카 Lite</span>
+          <div class="kb-section">
+          <div class="kb-logo-wrap">
+            <img class="kb-logo" src="images/hc-01.jpg" alt="KB손해보험">
+            <span class="kb-sparkle ks1">✦</span><span class="kb-sparkle ks2">✦</span><span class="kb-sparkle ks3">✦</span>
+          </div>
+          <div class="kb-text"><div class="kb-desc">KB손해보험 무료 가입을 통해,<br>화재사고 최대 5,000만원,<br>영상 해킹 연 200만원 보상</div></div>
+        </div>
+        </div>
+        <div class="cam-img-wrap" onclick="triggerImgUpload(this)">
+          <img src="images/hc-08.jpg" alt="LG유플러스 맘카 Lite 홈캠" style="width:100%;height:100%;object-fit:contain;">
+          <input type="file" accept="image/*" onchange="replaceImg(this,'card-8')" style="display:none">
+        </div>
+      </div>
+    </div>
+    <div class="cam-desc">
+      <span class="editable" contenteditable="false"
+        onblur="saveField('card-8','desc',this.textContent)">QHD 400만 화소로 사람·펫을 알아서 따라 찍고, 20GB 클라우드에 24시간 저장돼요.</span>
+    </div>
+    <div class="cam-badges"><span>QHD 400만 화소</span><span>사람·펫 추적 촬영</span><span>20GB 클라우드</span><span>PUF 보안칩</span></div>
+    <div class="price-detail">
+      <div class="price-row-item total-row">
+        <span class="total-label-bold">월 요금</span>
+        <span class="total-val editable" contenteditable="false"
+          onblur="saveField('card-8','monthly',this.textContent)">월 5,500원</span>
+      </div>
+    </div>
+    <div class="price-note">3년 약정 기준, 부가세 포함 금액</div>
+  </div>
   <div class="cam-card" id="cam-card-1">
     <button class="card-delete-btn" onclick="deleteCard('card-1')">✕</button>
     <div class="cam-card-top">
@@ -519,6 +557,14 @@ let keyBuffer = '';
 
 let cards = [
   {
+    id:'card-8', img:'images/hc-08.jpg', category:'security',
+    name:'맘카 Lite',
+    desc:'QHD 400만 화소로 사람·펫을 알아서 따라 찍고, 20GB 클라우드에 24시간 저장돼요.',
+    badges:['QHD 400만 화소','사람·펫 추적 촬영','20GB 클라우드','PUF 보안칩'],
+    price:'월 5,500원', discount:'', monthly:'월 5,500원',
+    plan:'',
+  },
+  {
     id:'card-1', img:'images/hc-02.jpg', category:'security',
     name:'우리집지킴이 도어캠',
     desc:'AI 움직임 감지는 물론 택배/집 안 도난·화재 보상까지, 우리집 보안은 현관부터 걱정 없어요.',
@@ -558,6 +604,13 @@ function renderAll() {
   if (typeof addAskButtons === 'function') addAskButtons();
 }
 
+/* 결합할인이 없는 상품(맘카 Lite 등)은 가격표를 '월 요금' 한 줄로만 보여준다.
+   할인 칸이 비어 있거나 0원이면 할인 줄과 구분선을 함께 숨긴다. */
+function hasDiscount(card) {
+  var d = String(card.discount == null ? '' : card.discount).replace(/[\s,원-]/g, '');
+  return d !== '' && d !== '0';
+}
+
 function renderCard(card) {
   return `
   <div class="cam-card" id="cam-${card.id}">
@@ -570,6 +623,19 @@ function renderCard(card) {
 
 
 
+        ${card.id === 'card-8' ? `
+        <div class="kb-section">
+          <div class="kb-logo-wrap">
+            <img class="kb-logo" src="images/hc-01.jpg" alt="KB손해보험">
+            <span class="kb-sparkle ks1">✦</span>
+            <span class="kb-sparkle ks2">✦</span>
+            <span class="kb-sparkle ks3">✦</span>
+          </div>
+          <div class="kb-text">
+            <div class="kb-desc">KB손해보험 무료 가입을 통해,<br>화재사고 최대 5,000만원,<br>영상 해킹 연 200만원 보상</div>
+          </div>
+        </div>
+        ` : ''}
         ${card.id === 'card-5' ? `
         <div class="kb-section">
           <div class="kb-logo-wrap">
@@ -644,7 +710,11 @@ function renderCard(card) {
       <span class="editable" contenteditable="${editMode}"
         onblur="saveField('${card.id}','desc',this.textContent)">${card.desc}</span>
     </div>
+    ${(card.badges && card.badges.length) ? `
+    <div class="cam-badges">${card.badges.map(b => `<span>${b}</span>`).join('')}</div>
+    ` : ''}
     <div class="price-detail">
+      ${hasDiscount(card) ? `
       <div class="price-row-item">
         <span class="price-row-label">이용료</span>
         <span class="price-row-value editable" contenteditable="${editMode}"
@@ -656,6 +726,7 @@ function renderCard(card) {
           onblur="saveField('${card.id}','discount',this.textContent)">${card.discount}</span>
       </div>
       <hr class="divider">
+      ` : ''}
       <div class="price-row-item total-row">
         <span class="total-label-bold">월 요금</span>
         <span class="total-val editable" contenteditable="${editMode}"
