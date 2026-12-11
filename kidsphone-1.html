@@ -1723,4 +1723,37 @@ function saveHTML() {
   ]
 }
 </script>
+<script>
+/* ── 이미지 설명(alt) 자동 채우기 ─────────────────────────────
+   카드 제목·색상 이름을 읽어서 alt 에 넣는다.
+   상품을 새로 추가하거나 이름을 바꿔도 alt 가 따라 바뀐다.
+   (alt 는 네이버·구글 이미지 검색이 읽는 글이다) */
+(function () {
+  var SUFFIX = ' - LG유플러스 U+ Pick';
+  function txt(el) { return el ? String(el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+  function put(img, s) {
+    if (!img || !s) return;
+    var v = s.slice(0, 110);
+    if (img.getAttribute('alt') !== v) img.setAttribute('alt', v);
+  }
+  function run() {
+    document.querySelectorAll('.phone-card').forEach(function (c) {
+      var name = txt(c.querySelector('.phone-name-el'));
+      var color = txt(c.querySelector('.color-name-label'));
+      c.querySelectorAll('.phone-img-wrap img').forEach(function (img) {
+        put(img, (name ? name : '키즈폰') + (color ? ' ' + color : '') + SUFFIX);
+      });
+    });
+    /* 남은 이미지에는 페이지 이름이라도 넣는다 */
+    document.querySelectorAll('img:not([alt])').forEach(function (img) {
+      put(img, '키즈폰 - LG유플러스 U+ Pick');
+    });
+  }
+  function later() { setTimeout(run, 60); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+  window.addEventListener('load', later);
+  document.addEventListener('click', later, true);
+})();
+</script>
 </body></html>
