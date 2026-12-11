@@ -406,6 +406,23 @@ function wcsFire(){ if(window.wcs && window.wcs_do) wcs_do(); }
     .apply-btn .ab-s { font-size:11px; }
     .apply-btn .ab-chip { font-size:13px; padding:5px 10px; }
   }
+
+/* ── 전역 상품 메뉴 (모든 페이지 공통) ─────────────────────────
+   헤더 바로 아래 가로 스크롤 칩. 현재 페이지는 .on 으로 강조된다.
+   페이지를 추가하면 각 파일의 gnav 안에 <a> 한 줄만 더 넣으면 된다. */
+.gnav { background:#fff; border-bottom:1px solid #f1f1f5;
+        position:sticky; top:var(--hdr-h,57px); z-index:99;
+        overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+.gnav::-webkit-scrollbar { display:none; }
+.gnav-in { display:flex; gap:6px; padding:9px 16px; width:max-content; }
+.gnav a { font-size:13px; color:#555; white-space:nowrap; text-decoration:none;
+          padding:6px 12px; border-radius:999px; background:#f5f5f7; line-height:1.3; }
+.gnav a.on { color:#fff; background:#E6007E; font-weight:700; }
+@media (hover:hover) { .gnav a:not(.on):hover { background:#ebebf0; } }
+@media (min-width:768px) {
+  .gnav-in { max-width:1200px; margin:0 auto; padding:10px 32px; width:auto; }
+  .gnav a { font-size:14px; padding:7px 14px; }
+}
 </style>
 <script data-preorder="1">window.__savedPreorderData = [{"img":"images/po-261016-duo.jpg","title":"아이폰 DUO 사전예약 신청 ","date":"2026.10.16 ~ 2026.10.22","models":["iPhone Duo 256G 스타 화이트","iPhone Duo 512G 스타 화이트","iPhone Duo 256G 나이트 스카이","iPhone Duo 512G 나이트 스카이"],"detail":[{"type":"image","src":"images/po-261017-104704-1.jpg"},{"type":"image","src":"images/po-261017-104704-2.jpg"},{"type":"image","src":"images/po-261017-104704-3.jpg"}],"reservationClosed":true},{"img":"images/po-01.jpg","models":["아이폰 18 Pro | 256GB,512GB,1TB | 블랙,실버,글레이셔,버건디","아이폰 18 Pro Max | 256GB,512GB,1TB | 블랙,실버,글레이셔,버건디"],"title":"아이폰 18PRO | MAX  사전예약신청","date":"2026.09.12 ~ 2026.09.17","detail":[{"type":"image","src":"images/po-02.jpg"},{"type":"image","src":"images/po-03.jpg"},{"type":"image","src":"images/po-04.jpg"},{"type":"image","src":"images/po-05.jpg"},{"type":"image","src":"images/po-06.jpg"}],"reservationClosed":true},{"img":"images/po-07.jpg","models":["갤럭시 Z플립8 | 256GB,512GB","갤럭시 Z폴드8 | 256GB,512GB,1TB","갤럭시 Z폴드8 울트라 | 512GB,1TB"],"title":"Galaxy Z Fold8 | Flip8 사전예약신청","date":"2026.07.28 ~ 2026.08.03","detail":[{"type":"text","content":"신청 방법: 사전예약 신청을 통해 원하시는 모델,성함,연락처를 남겨주시면 사전예약 시작과 동시에 순차적으로 안내드립니다."},{"type":"image","src":"images/po-261001-1.jpg"},{"type":"image","src":"images/po-09.jpg"},{"type":"image","src":"images/po-10.jpg"},{"type":"image","src":"images/po-11.jpg"},{"type":"image","src":"images/po-12.jpg"}],"reservationClosed":true}];</script></head>
 <body class="">
@@ -467,6 +484,31 @@ function wcsFire(){ if(window.wcs && window.wcs_do) wcs_do(); }
     <h1 class="top-header-title" onclick="logoTap()" style="cursor:default;">사전예약</h1>
   <a href="index.html" class="home-logo" aria-label="U+ Pick 홈으로"><img src="logo.png" alt="U+ Pick" width="342" height="112" decoding="async"></a>
   </div>
+<nav class="gnav" aria-label="상품 메뉴">
+  <div class="gnav-in">
+    <a href="samsung.html">삼성</a>
+    <a href="apple.html">아이폰</a>
+    <a href="kidsphone-1.html">키즈폰</a>
+    <a href="internet-iptv.html">인터넷·TV</a>
+    <a href="homecam-1.html">홈캠</a>
+    <a href="preorder.html" class="on" aria-current="page">사전예약</a>
+    <a href="faq.html">자주묻는질문</a>
+  </div>
+</nav>
+<script>
+/* 헤더 높이를 재서 메뉴가 그 아래에 붙도록 한다.
+   헤더 글자 크기가 바뀌어도 메뉴가 헤더를 가리지 않는다. */
+(function () {
+  function setH() {
+    var h = document.querySelector('.top-header');
+    if (h) document.documentElement.style.setProperty('--hdr-h', h.offsetHeight + 'px');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setH);
+  else setH();
+  window.addEventListener('resize', setH);
+  window.addEventListener('load', setH);
+})();
+</script>
 </div>
 
 <div id="listView" style="display: block;">
