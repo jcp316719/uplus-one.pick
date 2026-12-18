@@ -2396,4 +2396,56 @@ function addNewCard() {
   document.addEventListener('click', later, true);
 })();
 </script>
+<script>
+/* ── 상담 버튼 클릭 추적 (GA4) ────────────────────────────────
+   카카오톡·전화 링크를 누르면 contact_click 이벤트를 보낸다.
+   - method    : kakao / call
+   - placement : floating(떠있는 버튼) / header / card / xsell / other
+   - item_name : 눌린 카드의 상품명 (있을 때)
+   나중에 추가되는 버튼도 자동으로 잡힌다(문서 전체에서 클릭을 듣는 방식).
+   GA4 → 관리 → 이벤트에서 contact_click 을 '주요 이벤트'로 표시해 두면
+   페이지별 상담 건수를 전환으로 볼 수 있다. */
+(function () {
+  function txt(el) { return el ? String(el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60) : ''; }
+  function placement(a) {
+    if (a.closest('.fab-cta, .fab-call, .fab-kakao')) return 'floating';
+    if (a.closest('.header-cta, .top-header')) return 'header';
+    if (a.closest('.xsell')) return 'xsell';
+    if (a.closest('.phone-card, .cam-card, .preorder-card, .promo-card')) return 'card';
+    if (a.closest('footer, .footer, .call-note')) return 'footer';
+    return 'other';
+  }
+  function itemName(a) {
+    var c = a.closest('.phone-card, .cam-card, .preorder-card, .promo-card');
+    if (!c) return '';
+    return txt(c.querySelector('.phone-name-el, .cam-name-el, .preorder-title, .promo-name'));
+  }
+  function send(el, method) {
+    if (typeof gtag !== 'function') return;
+    gtag('event', 'contact_click', {
+      method: method,
+      placement: placement(el),
+      item_name: itemName(el),
+      page_name: '아이폰'
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || typeof t.closest !== 'function') return;
+
+    /* 카드마다 붙는 '이 상품 문의하기' 버튼 (링크가 아니라 button 이다) */
+    var b = t.closest('.card-kakao, .apply-btn, .cta-kakao');
+    if (b) { send(b, 'kakao'); return; }
+
+    var a = t.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    var method = '';
+    if (h.indexOf('tel:') === 0) method = 'call';
+    else if (h.indexOf('pf.kakao.com') > -1) method = 'kakao';
+    if (!method) return;
+    send(a, method);
+  }, true);
+})();
+</script>
 </body></html>
